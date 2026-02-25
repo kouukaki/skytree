@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="スカイツリー症候群ミュージックビデオ">
+    <meta name="keywords" content="スカイツリー症候群,MV,ミュージックビデオ">
+    <title>スカイツリー症候群</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="icon" href="images/img-logo02.png" type="image/png">
+
+</head>
+
+<body>
+
+    <!--動画 -->
+    <div id="intro-video">
+        <video id="openingVideo" autoplay muted playsinline>
+            <source src="video/intro1.mp4" type="video/mp4">
+            ブラウザは video タグに対応していません。
+        </video>
+        <button id="skipBtn">スキップ</button>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-wrapper">
+            <div class="header-logo">
+                <h1 id="logo"><a href="index.html"><img src="images/img-logo01.png" alt="スカイツリー症候群"> </a></h1>
+            </div>
+            <!-- メインナビゲーション -->
+            <nav class="navigation-main">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="story.html">STORY</a></li>
+                    <li><a href="process.html">PROCESS</a></li>
+                    <li><a href="staff.html">STAFF</a></li>
+                </ul>
+            </nav>
+        </div>
+
+
+    </header>
+
+    <!-- メインビジュアル -->
+    <div class="video-container">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/xQxmAEZE1cQ?si=y5kzgm6KnMwGEp4y"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+
+    <!-- イントロテキストエリア -->
+    <div class="text-intro">
+        <p>　今は、都市に暮らしている人たちが多い。人と人の物理距離が近いが、心の距離が遠い。都市に暮らしての人間がずっと電波を発信しての日本一番高いビルのスカイツリーと同じと思い、自分の気持ちと考えがずっと発信しているのに、他の人はあまり受けていない。
+        </p>
+
+        <p>　それで、『スカイツリー症候群』をテーマとして、みんなはある種怪しい病気になってのように、都市に暮らしての孤独感を表現したい。</p>
+    </div>
+
+
+    <!-- バナーエリア -->
+
+    <div class="feature-area">
+        <section class="feature-area-section">
+            <a href=" story.html">
+                <h2>STORY</h2>
+                <div class="image-wrapper"><img src="images/feature-story01.jpg" alt="ストーリーイメージ"></div>
+            </a>
+        </section>
+        <section class="feature-area-section">
+            <a href="process.html">
+                <h2>PROCESS</h2>
+                <div class="image-wrapper"><img src="images/feature-process01.jpg" alt="プロセス"></div>
+            </a>
+        </section>
+
+        <section class="feature-area-section">
+            <a href="staff.html">
+                <h2>STAFF</h2>
+                <div class="image-wrapper"><img src="images/feature-staff01.jpg" alt="スタッフ"></div>
+            </a>
+        </section>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <nav class="footer-navigation">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="story.html">STORY</a></li>
+                <li><a href="process.html">PROCESS</a></li>
+                <li><a href="staff.html">STAFF</a></li>
+            </ul>
+        </nav>
+        <div class="footer-copyright">
+            <a href="index.html" class="footer-logo">
+                <img src="images/img-logo01.png" alt="スカイツリー症候群のロゴ">
+            </a>
+            <small>© 2025</small>
+        </div>
+    </footer>
+
+    <script>
+
+        const introVideo = document.getElementById('intro-video');
+        const video = document.getElementById('openingVideo');
+        const logo = document.getElementById('logo');
+        const skipBtn = document.getElementById('skipBtn');
+
+        const hasPlayed = localStorage.getItem('introPlayed');
+
+        function endIntro() {
+            introVideo.style.opacity = '0';
+            setTimeout(() => {
+                introVideo.style.display = 'none';
+                logo.classList.add('animate__animated', 'animate__tada');
+            }, 1000);
+            localStorage.setItem('introPlayed', 'true');
+        }
+
+        if (hasPlayed === 'true') {
+            introVideo.style.display = 'none';
+            logo.classList.add('animate__animated', 'animate__tada');
+        } else {
+            video.addEventListener('ended', endIntro);
+            skipBtn.addEventListener('click', () => {
+                video.pause();
+                endIntro();
+            });
+        }
+
+        localStorage.removeItem('introPlayed');
+    </script>
+
+
+</body>
+
+</html>
